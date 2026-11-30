@@ -23,7 +23,16 @@ Requirements: Java 26 and Maven 3.6.3 or later.
 mvn spring-boot:run
 ```
 
-Then open http://localhost:8080. The H2 console is at http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:coursehub`, user `sa`, no password).
+Then open http://localhost:8080. 
+## Database
+Accounts and courses are saved to a file in the `data` folder, so they stay after you restart the app. To start with a fresh database, stop the app and delete the `data` folder.
+
+H2 console (while the app is running): http://localhost:8080/h2-console
+- JDBC URL: `jdbc:h2:file:./data/coursehub`
+- User name: `admin`
+- Password: `admin`
+
+If you changed these settings after the database was first created, delete the `data` folder and start the app again.
 
 ## Running the tests
 ```
@@ -32,11 +41,26 @@ mvn test
 The validation tests in `CourseValidationTest` check that bad form input is rejected with clear messages, and that valid input is saved and redirected.
 
 ## Team contributions
-
 | Team member | Parts built |
 |---|---|
 | Karan Rana Magar | Deliverable 1: Course entity and repository, sample data, Add Course form and validation, Browse page with filters, sorting and pagination, Home, About and FAQ pages, navbar, validation tests, README |
 
+If others worked on the project, add a row for each person and the parts they built. Commit history on GitHub should match this table.
+
+## Accounts and roles (Deliverable 2)
+The app creates three test accounts on startup:
+
+| Username | Password | Role | Can do |
+|---|---|---|---|
+| admin | admin123 | ADMIN | Everything, including the Admin dashboard |
+| instructor | instructor123 | INSTRUCTOR | Browse, add courses |
+| student | student123 | STUDENT | Browse courses |
+
+New sign-ups through **Register** are Students. A new user can tick **I want to teach** to request instructor access. The request appears under **Instructor Requests** on the Admin dashboard, and an admin can approve or reject it. Only an admin can change a user's role.
+
+Public pages (Home, Browse, About, FAQ, Register, Login) are open to everyone. Adding a course needs an Instructor or Admin login. The Admin dashboard at `/admin` is for Admins only. Passwords are stored as BCrypt hashes.
 
 ## Project status
-Deliverable 1 (Front-End & Database Integration) is complete. Deliverable 2 (Security & User Management) and Deliverable 3 (Microservices, REST APIs & DevOps) are not yet started.
+- Deliverable 1 (Front-End & Database Integration): complete
+- Deliverable 2 (Security & User Management): complete
+- Deliverable 3 (Microservices, REST APIs & DevOps): not yet started

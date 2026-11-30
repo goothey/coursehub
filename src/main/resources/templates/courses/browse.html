@@ -13,7 +13,7 @@
 
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
         <h1 class="h3 mb-0">Browse Courses</h1>
-        <a th:href="@{/courses/new}" class="btn btn-primary">+ Add a Course</a>
+        <a th:if="${canAddCourses}" th:href="@{/courses/new}" class="btn btn-primary">+ Add a Course</a>
     </div>
 
     <!-- Filter and sort form. GET so the filters appear in the URL and can be bookmarked. -->

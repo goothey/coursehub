@@ -9,12 +9,25 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <div class="navbar-nav ms-auto">
+            <div class="navbar-nav me-auto">
                 <a class="nav-link" th:href="@{/}">Home</a>
                 <a class="nav-link" th:href="@{/courses}">Browse Courses</a>
-                <a class="nav-link" th:href="@{/courses/new}">Add a Course</a>
+                <a th:if="${canAddCourses}" class="nav-link" th:href="@{/courses/new}">Add a Course</a>
+                <a th:if="${isAdmin}" class="nav-link" th:href="@{/admin}">Admin</a>
                 <a class="nav-link" th:href="@{/about}">About</a>
                 <a class="nav-link" th:href="@{/faq}">FAQ</a>
+            </div>
+            <div class="navbar-nav ms-auto align-items-lg-center">
+                <th:block th:if="${currentUser == null}">
+                    <a class="nav-link" th:href="@{/login}">Log in</a>
+                    <a class="btn btn-sm btn-light ms-lg-2" th:href="@{/register}">Register</a>
+                </th:block>
+                <th:block th:unless="${currentUser == null}">
+                    <span class="navbar-text me-3">Signed in as <strong th:text="${currentUser}">user</strong></span>
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+                    </form>
+                </th:block>
             </div>
         </div>
     </div>

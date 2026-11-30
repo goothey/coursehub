@@ -28,7 +28,7 @@
                 <dd class="col-sm-9" th:text="${#temporals.format(course.createdAt, 'MMM d, yyyy h:mm a')}">Date</dd>
             </dl>
             <p th:text="${course.description}">Description</p>
-            <a th:href="@{/courses/new}" class="btn btn-outline-primary">Add another course</a>
+            <a th:if="${canAddCourses}" th:href="@{/courses/new}" class="btn btn-outline-primary">Add another course</a>
         </div>
     </div>
 </main>

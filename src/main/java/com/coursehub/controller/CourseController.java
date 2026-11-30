@@ -110,5 +110,7 @@ public class CourseController {
     private void addDropdownOptions(Model model) {
         model.addAttribute("categories", Category.values());
         model.addAttribute("difficulties", Difficulty.values());
+        model.addAttribute("formAction", "/courses");
+        model.addAttribute("pageTitle", "Add a New Course");
     }
 }

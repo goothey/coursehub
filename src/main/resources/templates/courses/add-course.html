@@ -12,9 +12,9 @@
 <main class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <h1 class="h3 mb-4">Add a New Course</h1>
+            <h1 class="h3 mb-4" th:text="${pageTitle}">Add a New Course</h1>
 
-            <form th:action="@{/courses}" th:object="${course}" method="post" novalidate class="card card-body shadow-sm">
+            <form th:action="${formAction}" th:object="${course}" method="post" novalidate class="card card-body shadow-sm">
 
                 <!-- Title -->
                 <div class="mb-3">
