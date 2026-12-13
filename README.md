@@ -43,7 +43,8 @@ The validation tests in `CourseValidationTest` check that bad form input is reje
 ## Team contributions
 | Team member | Parts built |
 |---|---|
-| Karan Rana Magar | Deliverable 1: Course entity and repository, sample data, Add Course form and validation, Browse page with filters, sorting and pagination, Home, About and FAQ pages, navbar, validation tests, README |
+| Karan Rana Magar | Deliverable 1: Course entity and repository, sample data, Add Course form and validation, Browse page with filters, sorting and pagination,validation tests, README |
+Kurtis Asumadu | Deliverable 1: Home, About and FAQ pages, navbar,
 
 If others worked on the project, add a row for each person and the parts they built. Commit history on GitHub should match this table.
 
