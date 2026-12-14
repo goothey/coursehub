@@ -75,3 +75,10 @@ CourseHub (port 8080) talks to the Grading Service (port 8081) over HTTP using `
 - **If the Grading Service is offline:** CourseHub shows a warning banner and keeps working. Saving a grade shows a clear message instead of an error page.
 
 The service URL is set in `src/main/resources/application.properties` as `grading.service.url`.
+## Running both apps (Deliverable 3)
+Ports: CourseHub on 8080, Grading Service on 8081.
+
+1. Grading Service: `cd grading-service` then `mvn spring-boot:run`
+2. CourseHub (in a second Terminal window): `mvn spring-boot:run`
+
+Start the Grading Service first. The grades page at /admin/grades shows a warning if it's offline.
