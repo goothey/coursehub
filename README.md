@@ -82,3 +82,37 @@ Ports: CourseHub on 8080, Grading Service on 8081.
 2. CourseHub (in a second Terminal window): `mvn spring-boot:run`
 
 Start the Grading Service first. The grades page at /admin/grades shows a warning if it's offline.
+## Architecture (Deliverable 3)
+
+CourseHub is the primary application. The Grading Service is a separate Spring Boot microservice. Each has its own H2 database, and they communicate over HTTP/JSON.
+
+    Browser
+       |
+       v
+    CourseHub (port 8080)  --- HTTP via RestTemplate --->  Grading Service (port 8081)
+       |                                                        |
+       v                                                        v
+    H2 database                                             H2 database
+    (users, courses)                                        (grades)
+
+**CourseHub (port 8080)**
+- Login, roles, and the admin dashboard (Spring Security, Thymeleaf)
+- Stores users and courses in its own H2 database
+- `GradingServiceClient` uses RestTemplate to call the Grading Service, with 2-second connect and 3-second read timeouts
+- `GradingAdminController` serves the Grades page at `/admin/grades`
+
+**Grading Service (port 8081)**
+- Stores grades in its own H2 database
+- REST API at `/api/grades`: full CRUD, plus `/api/grades/summary`, a custom endpoint that groups grades by course and returns average score and pass rate
+- Domain logic: letter grades (A to F) calculated from the score, and a pass mark of 60
+
+**Communication**
+- Recording a grade: CourseHub looks up the course title in its own database, then sends a POST to `/api/grades`. The service returns 201 Created.
+- Viewing the summary: CourseHub calls `/api/grades/summary` and displays the results in a table.
+
+**Failure handling**
+- If the Grading Service is offline or unreachable, CourseHub catches the `RestClientException`, shows a warning banner, and keeps running. Saving a grade shows a clear error message instead of crashing.
+
+**Design notes**
+- The two services don't share a database. CourseHub sends the course ID and course title with each grade, so the Grading Service doesn't need to access CourseHub's data.
+- The Grading Service's API is open for local testing. Access to the admin pages is protected by CourseHub's login.
