@@ -65,3 +65,13 @@ Public pages (Home, Browse, About, FAQ, Register, Login) are open to everyone. A
 - Deliverable 1 (Front-End & Database Integration): complete
 - Deliverable 2 (Security & User Management): complete
 - Deliverable 3 (Microservices, REST APIs & DevOps): not yet started
+
+
+## Connecting to the Grading Service (Deliverable 3)
+CourseHub (port 8080) talks to the Grading Service (port 8081) over HTTP using `RestTemplate`. Start the Grading Service first, then CourseHub.
+
+- **Record a grade:** Admin > Grades. The admin picks a course and enters a student, score, and semester. CourseHub sends a POST to the Grading Service.
+- **Summary page:** Admin > Grades shows the average score and pass rate for each course, fetched live from the Grading Service.
+- **If the Grading Service is offline:** CourseHub shows a warning banner and keeps working. Saving a grade shows a clear message instead of an error page.
+
+The service URL is set in `src/main/resources/application.properties` as `grading.service.url`.
